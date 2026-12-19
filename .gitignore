@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+frontend/dist/
+data/*.db
+data/*.db-*
+data/models/
+data/raw/
+reports/*.json
+.env
+.DS_Store
+data/*.joblib
