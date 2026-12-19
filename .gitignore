@@ -11,3 +11,4 @@ reports/*.json
 .env
 .DS_Store
 data/*.joblib
+frontend/public/demo/

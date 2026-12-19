@@ -9,6 +9,12 @@ Adaptive financial-crime intelligence for the WCE Hackathon 2027 problem stateme
 | **MONITOR** | Compare any two time windows: PSI and KS per feature, alert rate, and precision/recall on *matured* labels with 95% Wilson intervals. Reported as a reason to look, never a verdict. |
 | **FEEDBACK** | Append-only reviewer verdicts, reviewed precision by risk band, a threshold lab, and human approval of any model change by a named risk lead. No automatic retraining. |
 
+## Live demo (GitHub Pages)
+
+https://omp72103.github.io/fintrace/ is a **read-only snapshot**: GitHub Pages serves only static files, so there is no API behind it.
+`scripts/export_static.py` exports the API responses (alerts, cases, drift presets, threshold grid) as JSON and the frontend is built with `VITE_STATIC=1`.
+Recording verdicts, proposing and approving thresholds, and custom drift windows need the real backend (see below). `.github/workflows/pages.yml` rebuilds and deploys it on every push.
+
 ## Run it
 
 ```bash

@@ -2,6 +2,7 @@ import React from 'react';
 import { NavLink, Outlet, Link, useLocation } from 'react-router-dom';
 import { LayoutDashboard, ScanSearch, Network, Activity, ClipboardCheck, BookOpen, Sun, Moon, LogIn, ArrowLeft, TrendingUp } from 'lucide-react';
 import { useApp, ROLES } from './context.jsx';
+import { STATIC } from './api.js';
 
 const NAV = [
   { to: '/app', end: true, label: 'Overview', short: 'Home', icon: LayoutDashboard },
@@ -55,6 +56,11 @@ export default function Shell() {
           )}
           <button className="icon-btn" onClick={toggleTheme} aria-label="Toggle theme">{theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}</button>
         </header>
+        {STATIC && (
+          <div className="banner info small" style={{ margin: '14px 28px 0' }}>
+            <div><b>Read-only demo.</b>This GitHub Pages build shows a snapshot of the simulated data. Recording verdicts, proposing and approving thresholds, and custom drift windows need the backend: run FinTrace locally (see the README).</div>
+          </div>
+        )}
         <main key={loc.pathname} className="enter"><Outlet /></main>
       </div>
 
