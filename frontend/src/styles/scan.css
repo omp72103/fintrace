@@ -1,0 +1,8 @@
+/* ---------- scan a file ---------- */
+.dropzone { display: flex; align-items: center; gap: 16px; padding: 26px 22px; border: 2px dashed var(--line-hi); border-radius: 16px; background: var(--bg2); cursor: pointer; transition: border-color .2s, background .2s, transform .2s var(--ease); }
+.dropzone:hover, .dropzone.over { border-color: var(--brand2); background: rgba(34, 211, 238, .07); }
+.dropzone.over { transform: scale(1.005); }
+.dropzone b { display: block; font-family: 'Sora', sans-serif; font-size: 16px; margin-bottom: 2px; }
+@media (max-width: 640px) { .dropzone { flex-direction: column; text-align: center; padding: 22px 14px; } }
+/* six primary tabs now (Scan added) */
+.shell > .tabbar { grid-template-columns: repeat(6, 1fr); }
