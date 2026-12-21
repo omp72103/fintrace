@@ -15,6 +15,19 @@ https://omp72103.github.io/fintrace/ is a **read-only snapshot**: GitHub Pages s
 `scripts/export_static.py` exports the API responses (alerts, cases, drift presets, threshold grid) as JSON and the frontend is built with `VITE_STATIC=1`.
 Recording verdicts, proposing and approving thresholds, and custom drift windows need the real backend (see below). `.github/workflows/pages.yml` rebuilds and deploys it on every push.
 
+### Scan a file (works on the live site)
+
+`/app/scan` lets anyone upload a transaction CSV and see how many rows are flagged, how many look genuine, and (if the file has an `isFraud` column) how many are truly fraud, with caught / missed / false-alert counts.
+It runs **entirely in the browser**, so it works on GitHub Pages and the file never leaves the device:
+
+- `scripts/export_model.py` writes the champion XGBoost trees and frozen thresholds to `frontend/public/model/fintrace_model.json`, plus sample CSVs from the unseen test window.
+- `frontend/src/scan/engine.js` parses the CSV, rebuilds the same past-only features as `fintrace/features.py`, scores with the trees, bands with the frozen thresholds and explains the top alerts with TreeSHAP. It runs in a Web Worker.
+- `node scripts/parity_check.mjs` checks the JavaScript against Python (features, scores, SHAP, band counts). The Pages workflow runs it before every deploy.
+
+Expected columns: `step, type, amount, nameOrig, oldbalanceOrg, nameDest, oldbalanceDest`; optional `isFraud` and `device_id`. Up to 300,000 rows are scored.
+History signals are computed only from the rows in the uploaded file. The model was trained on simulated data, so results on other data are leads, not measured accuracy.
+After `python -m fintrace.pipeline`, run `python scripts/export_model.py` once so the scanner has its model locally.
+
 ## Run it
 
 ```bash
