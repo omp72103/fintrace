@@ -1,11 +1,12 @@
 import React from 'react';
 import { NavLink, Outlet, Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, ScanSearch, Network, Activity, ClipboardCheck, BookOpen, Sun, Moon, LogIn, ArrowLeft, TrendingUp } from 'lucide-react';
+import { LayoutDashboard, ScanSearch, Network, Activity, ClipboardCheck, BookOpen, Sun, Moon, LogIn, ArrowLeft, TrendingUp, UploadCloud } from 'lucide-react';
 import { useApp, ROLES } from './context.jsx';
 import { STATIC } from './api.js';
 
 const NAV = [
   { to: '/app', end: true, label: 'Overview', short: 'Home', icon: LayoutDashboard },
+  { to: '/app/scan', label: 'Scan a file', short: 'Scan', icon: UploadCloud, sub: 'Upload a CSV' },
   { to: '/app/detection', label: 'Detect', short: 'Detect', icon: ScanSearch, sub: 'Ranked alerts' },
   { to: '/app/investigate', label: 'Connect', short: 'Trace', icon: Network, sub: 'Investigation' },
   { to: '/app/drift', label: 'Monitor', short: 'Watch', icon: Activity, sub: 'Drift and change' },
@@ -58,7 +59,7 @@ export default function Shell() {
         </header>
         {STATIC && (
           <div className="banner info small" style={{ margin: '14px 28px 0' }}>
-            <div><b>Read-only demo.</b>This GitHub Pages build shows a snapshot of the simulated data. Recording verdicts, proposing and approving thresholds, and custom drift windows need the backend: run FinTrace locally (see the README).</div>
+            <div><b>Read-only demo, with a live scanner.</b>This GitHub Pages build shows a snapshot of the simulated data, and <Link to="/app/scan" style={{ textDecoration: 'underline' }}>Scan a file</Link> works for real on your own CSV. Recording verdicts, proposing and approving thresholds, and custom drift windows need the backend: run FinTrace locally (see the README).</div>
           </div>
         )}
         <main key={loc.pathname} className="enter"><Outlet /></main>
