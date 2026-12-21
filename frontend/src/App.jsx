@@ -6,6 +6,7 @@ import Detection from './app/pages/Detection.jsx';
 import Drift from './app/pages/Drift.jsx';
 import Feedback from './app/pages/Feedback.jsx';
 import Method from './app/pages/Method.jsx';
+import Scan from './app/pages/Scan.jsx';
 
 const Landing = lazy(() => import('./landing/Landing.jsx'));
 const Investigation = lazy(() => import('./app/pages/Investigation.jsx'));
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/app" element={<Shell />}>
           <Route index element={<Overview />} />
+          <Route path="scan" element={<Scan />} />
           <Route path="detection" element={<Detection />} />
           <Route path="investigate/:alertId?" element={<Investigation />} />
           <Route path="drift" element={<Drift />} />
